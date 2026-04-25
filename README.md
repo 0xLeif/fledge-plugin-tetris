@@ -1,6 +1,6 @@
 # fledge-plugin-tetris
 
-A fledge plugin
+Classic tetris in your terminal — for when the build is taking a long minute.
 
 A plugin for [fledge](https://github.com/CorvidLabs/fledge).
 
@@ -13,16 +13,20 @@ fledge plugins install 0xLeif/fledge-plugin-tetris
 ## Usage
 
 ```bash
-fledge myplugin --help
+fledge tetris
 ```
 
-## Development
+### Controls
 
-This is a language-agnostic plugin scaffold. To add language tooling:
+- `←` / `→` — move
+- `↓` — soft drop
+- `space` — hard drop
+- `↑` or `x` — rotate clockwise
+- `z` — rotate counter-clockwise
+- `p` — pause
+- `q` or `Esc` — quit
 
-- **Rust:** `cargo init --bin`, then point `plugin.toml` at `target/release/fledge-myplugin`
-- **Bun:** `bun init`, then build to `dist/fledge-myplugin`
-- **Go:** `go mod init`, then build to `./fledge-myplugin`
+High score is saved at `$FLEDGE_PLUGIN_DIR/state.json` (or `~/.fledge/plugins/fledge-plugin-tetris/` when run standalone).
 
 ## License
 

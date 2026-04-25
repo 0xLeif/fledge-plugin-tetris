@@ -1,0 +1,25 @@
+[package]
+name = "fledge-plugin-tetris"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+description = "Classic tetris in your terminal."
+license = "MIT"
+authors = ["0xLeif"]
+repository = "https://github.com/0xLeif/fledge-plugin-tetris"
+
+[[bin]]
+name = "fledge-tetris"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+crossterm = "0.27"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
