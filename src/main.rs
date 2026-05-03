@@ -358,10 +358,8 @@ fn run<W2: Write>(stdout: &mut W2, high_score: &mut u32) -> Result<u32> {
                     KeyCode::Esc | KeyCode::Char('q') | KeyCode::Char('Q') => {
                         return Ok(game.score);
                     }
-                    KeyCode::Char('p') | KeyCode::Char('P') => {
-                        if !game.dead {
-                            game.paused = !game.paused;
-                        }
+                    KeyCode::Char('p') | KeyCode::Char('P') if !game.dead => {
+                        game.paused = !game.paused;
                     }
                     KeyCode::Char('r') | KeyCode::Char('R') if game.dead => {
                         game = Game::new();
@@ -374,11 +372,9 @@ fn run<W2: Write>(stdout: &mut W2, high_score: &mut u32) -> Result<u32> {
                     KeyCode::Right => {
                         game.try_move(1, 0);
                     }
-                    KeyCode::Down => {
-                        if game.try_move(0, 1) {
-                            game.score += 1;
-                            last_tick = Instant::now();
-                        }
+                    KeyCode::Down if game.try_move(0, 1) => {
+                        game.score += 1;
+                        last_tick = Instant::now();
                     }
                     KeyCode::Char(' ') => {
                         game.hard_drop();
