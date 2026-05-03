@@ -29,7 +29,15 @@ enum Kind {
 
 impl Kind {
     fn all() -> [Kind; 7] {
-        [Kind::I, Kind::O, Kind::T, Kind::S, Kind::Z, Kind::J, Kind::L]
+        [
+            Kind::I,
+            Kind::O,
+            Kind::T,
+            Kind::S,
+            Kind::Z,
+            Kind::J,
+            Kind::L,
+        ]
     }
 
     fn color(self) -> Color {
@@ -337,8 +345,7 @@ fn run<W2: Write>(stdout: &mut W2, high_score: &mut u32) -> Result<u32> {
     loop {
         draw(stdout, &game, *high_score)?;
 
-        let timeout = Duration::from_millis(game.tick_ms)
-            .saturating_sub(last_tick.elapsed());
+        let timeout = Duration::from_millis(game.tick_ms).saturating_sub(last_tick.elapsed());
 
         if event::poll(timeout)? {
             if let Event::Key(KeyEvent {
@@ -351,10 +358,8 @@ fn run<W2: Write>(stdout: &mut W2, high_score: &mut u32) -> Result<u32> {
                     KeyCode::Esc | KeyCode::Char('q') | KeyCode::Char('Q') => {
                         return Ok(game.score);
                     }
-                    KeyCode::Char('p') | KeyCode::Char('P') => {
-                        if !game.dead {
-                            game.paused = !game.paused;
-                        }
+                    KeyCode::Char('p') | KeyCode::Char('P') if !game.dead => {
+                        game.paused = !game.paused;
                     }
                     KeyCode::Char('r') | KeyCode::Char('R') if game.dead => {
                         game = Game::new();
@@ -367,11 +372,9 @@ fn run<W2: Write>(stdout: &mut W2, high_score: &mut u32) -> Result<u32> {
                     KeyCode::Right => {
                         game.try_move(1, 0);
                     }
-                    KeyCode::Down => {
-                        if game.try_move(0, 1) {
-                            game.score += 1;
-                            last_tick = Instant::now();
-                        }
+                    KeyCode::Down if game.try_move(0, 1) => {
+                        game.score += 1;
+                        last_tick = Instant::now();
                     }
                     KeyCode::Char(' ') => {
                         game.hard_drop();
@@ -637,10 +640,7 @@ mod tests {
         let cleared = game.clear_lines();
         assert_eq!(cleared, 1);
         // The single block should now be one row lower than where it started.
-        assert!(matches!(
-            game.board[(H - 1) as usize][0],
-            Some(Kind::T)
-        ));
+        assert!(matches!(game.board[(H - 1) as usize][0], Some(Kind::T)));
         // Bottom row is now everything-empty except column 0.
         for x in 1..W as usize {
             assert!(game.board[(H - 1) as usize][x].is_none());
